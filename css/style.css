@@ -454,6 +454,51 @@ input:focus, select:focus, textarea:focus { outline: none; border-color: var(--b
 .footer-brand .brand-mark { width: 32px; height: 32px; border-radius: 9px; }
 .footer-bottom { border-top: 1px solid #31463b; margin-top: 2rem; padding-top: 1rem; font-size: .9rem; color: #9aada3; }
 
+/* 10b. [Phase 2] الإضافات المطلوبة في المرحلة التانية
+   ---------------------------------------------------------------
+   موجود من قبل في الملف ده ومعملناش تكرار ليه: .alert / .alert-success / .alert-error / .alert-info
+   و .empty-state (وجواه .icon) و .error-text و .sr-only. استخدموهم زي ما هم في رسايل النجاح والخطأ
+   والـ Empty state. اللي اتضاف تحت: [hidden] و :valid/:invalid و dialog و .result-count.
+   --------------------------------------------------------------- */
+
+/* [Phase 2] [hidden]: الـ guard بيخلي <main hidden> مخفي لحد ما الـ login يتأكد، وعناصر زي رسالة الـ Empty
+   بتتخفى وتظهر بالـ JS. بنحط !important عشان أي display تاني في الملف (زي .card أو .btn) ما يلغيش الإخفاء. */
+[hidden] { display: none !important; }
+
+/* [Phase 2] :invalid / :valid: تلوين الحقول بالـ CSS pseudo-classes. المتصفح (HTML5) وكمان setCustomValidity من الـ JS
+   بيحدّدوا الحقل صح ولا غلط، والـ CSS بس بيلوّنه (مفيش JS للتلوين).
+   مهم: الحقول النصية لازم يكون فيها placeholder (ولو مسافة placeholder=" ") عشان :placeholder-shown تشتغل،
+   وكده الحقل الفاضي ما يبانش أحمر أول ما الصفحة تفتح، ويتلوّن بس لما المستخدم يكتب فيه. */
+:is(input, textarea):not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="hidden"]):invalid:not(:placeholder-shown) {
+  border-color: var(--tomato);
+  box-shadow: 0 0 0 4px rgba(194, 65, 45, .14);
+}
+:is(input, textarea):not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="hidden"]):valid:not(:placeholder-shown) {
+  border-color: var(--basil);
+}
+/* الـ select الفاضي (أول option فاضية) بيعتبر invalid من أول لحظة، فبنلوّن بس لما يتختار منه حاجة صح */
+select:valid { border-color: var(--basil); }
+
+/* [Phase 2] dialog: نافذة تأكيد الحذف (عنصر <dialog> الجاهز في HTML). بتظهر بـ dialog.showModal()
+   وبتقفل بـ dialog.close(). الـ ::backdrop هو الخلفية الغامقة ورا النافذة. */
+dialog {
+  width: min(92vw, 460px);
+  padding: 1.75rem;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--ink);
+  box-shadow: var(--shadow-lg);
+}
+dialog::backdrop { background: rgba(22, 36, 29, .55); }
+dialog h2 { margin: 0 0 .6rem; font-size: 1.35rem; }
+dialog p { color: var(--ink-soft); margin: 0 0 .5rem; }
+/* صف زرارين Cancel و Delete تحت النافذة (استخدموا .btn-outline للـ Cancel و .btn-danger للـ Delete) */
+.dialog-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; margin-top: 1.5rem; }
+
+/* [Phase 2] عدّاد النتائج في صفحات البحث (مثلاً "3 recipes found") */
+.result-count { margin: 0 0 1rem; color: var(--ink-soft); font-weight: 600; }
+
 /* 11. Responsive */
 @media (max-width: 860px) {
   .grid-3, .steps-flow, .cover-pages { grid-template-columns: 1fr; }

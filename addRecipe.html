@@ -1,0 +1,51 @@
+<!-- Validation & Success Alerts -->
+    <div>
+      <p style="color: red;">Validation Error: Please fill in all required fields.</p>
+      <p style="color: green;">Success! Recipe saved successfully.</p>
+    </div>
+    <!-- Ingredients Section -->
+      <fieldset>
+        <legend>Ingredients</legend>
+        
+        <div>
+          <label>Name:</label>
+          <input type="text" name="ingredientName[]" placeholder="e.g., Rice">
+          
+          <label>Quantity:</label>
+          <input type="text" name="ingredientQty[]" placeholder="e.g., 2 cups">
+          
+          <button type="button">Remove</button>
+        </div>
+
+        <br>
+        <button type="button">+ Add Another Ingredient</button>
+      </fieldset>
+
+      <!-- Instructions Section -->
+      <fieldset>
+        <legend>Preparation Instructions</legend>
+        <div>
+          <label for="instructions">Instructions *</label><br>
+          <textarea id="instructions" name="instructions" rows="4" cols="40" placeholder="Enter step-by-step instructions..." required></textarea>
+        </div>
+      </fieldset>
+      <!-- Image Section -->
+      <fieldset>
+        <legend>Recipe Image</legend>
+        <div>
+          <label for="recipeImage">Upload Image:</label>
+          <input type="file" id="recipeImage" name="recipeImage" accept="image/*">
+        </div>
+      </fieldset>
+
+      <!-- Form Actions -->
+      <br>
+      <div>
+        <button type="submit">Save Recipe</button>
+        <button type="reset">Cancel</button>
+      </div>
+
+    </form>
+  </div>
+
+  <hr>

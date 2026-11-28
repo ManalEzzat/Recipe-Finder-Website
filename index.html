@@ -10,17 +10,10 @@
 <body>
 <a class="skip-link" href="#content">Skip to content</a>
 <header class="site-header">
-  <nav class="navbar" aria-label="Main navigation">
-    <a class="brand" href="index.html"><img class="brand-logo" src="images/logo.png" alt="">Recipe Finder</a>
-    <input type="checkbox" id="nav-main" class="nav-toggle-input"><label for="nav-main" class="nav-toggle"><span class="sr-only">Toggle menu</span><span aria-hidden="true">&#9776;</span></label>
-    <ul class="nav-links">
-       <li><a href="index.html" aria-current="page">Home</a></li>
-       <li><a href="recipes.html">Browse recipes</a></li>
-       <li><a href="favorites.html">My favorites</a></li>
-       <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
-    </ul>
-    <div class="nav-actions"><a class="btn btn-ghost btn-sm" href="login.html">Log in</a><a class="btn btn-primary btn-sm" href="signup.html">Sign up</a></div>
-  </nav>
+  <!-- [Phase 2] الـ navbar: اتشالت النسخة الثابتة (Home / Browse / Favorites / Admin Dashboard + Log in / Sign up).
+       دلوقتي الـ nav.js بيبني navbar واحد حسب الـ role (Guest / User / Admin) جوه العنصر ده.
+       لازم يفضل id="site-nav" بالظبط وإلا مش هيتبني. -->
+  <nav id="site-nav" class="navbar" aria-label="Main navigation"></nav>
 </header>
 
 <main id="content">
@@ -46,17 +39,22 @@
           </div>
           <button class="btn btn-accent" type="submit">Find recipes</button>
         </form>
+        <!-- [Phase 2] اتغيرت الجملة: "No account needed to browse" بقت غلط لأن صفحة Browse للـ User المسجّل بس.
+             (بحث الـ hero فوق بيبعت ?ingredient=&course= لـ recipes.html، والشخص 3 هو اللي بيقراهم هناك.
+             لو الزائر Guest هيتحوّل لصفحة الـ login.) -->
         <p class="hero-note">
-          <span>No account needed to browse</span>
+          <span>Free account to browse recipes</span>
           <span>Favorites after you log in</span>
         </p>
       </div>
       <div class="hero-photo">
         <img src="images/hero.jpg" alt="Eggs, tomatoes, herbs and olive oil on a kitchen counter">
-        <aside class="recipe-sheet" aria-label="Sample recipe">
-          <span class="badge badge-main">Main Course</span>
-          <h2 style="margin:.4rem 0 .2rem">Shakshuka</h2>
-          <p class="card-meta" style="margin:0">20 min · 2 servings · eggs, tomato, cumin</p>
+        <!-- [Phase 2] كارت Shakshuka التجريبي اتشال. دلوقتي الكارت ده بيتملي من الـ storage
+             بواسطة js/home.js (أشهر وصفة)، وبيفضل مخفي (hidden) لو مفيش وصفات خالص. -->
+        <aside class="recipe-sheet" id="hero-recipe" aria-label="Featured recipe" hidden>
+          <span class="badge" id="hero-recipe-badge"></span>
+          <h2 style="margin:.4rem 0 .2rem" id="hero-recipe-name"></h2>
+          <p class="card-meta" style="margin:0" id="hero-recipe-meta"></p>
         </aside>
       </div>
     </div>
@@ -68,6 +66,8 @@
         <h2 id="courses-title">Browse by course</h2>
         <p class="muted" style="margin:0">Start with the part of the meal you want to cook tonight.</p>
       </div>
+      <!-- [Phase 2] لينكات الكورسات دي ثابتة وسايبينها: بتفتح recipes.html?course=... والشخص 3 بيقرا
+           الـ course من الـ URL. القيمة "Main+Course" بتتفك لـ "Main Course" تلقائي بـ URLSearchParams. -->
       <div class="grid grid-3">
         <a class="course-tile tone-appetizer" href="recipes.html?course=Appetizer"><span class="emoji" aria-hidden="true">&#129367;</span><h3>Appetizer</h3><p class="muted" style="margin:0">Small plates to start the meal.</p></a>
         <a class="course-tile tone-main" href="recipes.html?course=Main+Course"><span class="emoji" aria-hidden="true">&#127858;</span><h3>Main Course</h3><p class="muted" style="margin:0">Hearty dishes for lunch and dinner.</p></a>
@@ -82,31 +82,16 @@
         <h2 id="popular-title" style="margin:0">Popular recipes</h2>
         <a class="btn btn-outline btn-sm" href="recipes.html">See all recipes</a>
       </div>
-      <div class="grid grid-3">
-        <a class="card card-link" href="recipe-details.html">
-          <div class="card-media"><img src="images/recipes/shakshuka.jpg" alt=""></div>
-          <div class="card-body">
-            <span class="badge badge-main">Main Course</span>
-            <h3>Shakshuka</h3>
-            <p class="card-meta">6 ingredients · 20 min</p>
-          </div>
-        </a>
-        <a class="card card-link" href="recipe-details.html">
-          <div class="card-media"><img src="images/recipes/vine-leaves.jpg" alt=""></div>
-          <div class="card-body">
-            <span class="badge">Appetizer</span>
-            <h3>Stuffed vine leaves</h3>
-            <p class="card-meta">5 ingredients · 45 min</p>
-          </div>
-        </a>
-        <a class="card card-link" href="recipe-details.html">
-          <div class="card-media"><img src="images/recipes/om-ali.jpg" alt=""></div>
-          <div class="card-body">
-            <span class="badge badge-dessert">Dessert</span>
-            <h3>Om Ali</h3>
-            <p class="card-meta">7 ingredients · 30 min</p>
-          </div>
-        </a>
+      <!-- [Phase 2] الـ 3 كروت التجريبية (Shakshuka / Stuffed vine leaves / Om Ali) اتشالت.
+           js/home.js بيرسم هنا أشهر 3 وصفات من الـ storage (الأكتر إضافة للمفضلة، وبعدها الأحدث)،
+           وكل كارت بيفتح recipe-details.html?id=<id>. -->
+      <div class="grid grid-3" id="popular-recipes"></div>
+
+      <!-- [Phase 2] رسالة الـ Empty state: بتظهر لما مفيش أي وصفة متخزنة (موقع جديد فاضي)، وبتتخفى لما فيه وصفات. -->
+      <div class="empty-state" id="popular-empty" hidden>
+        <span class="icon" aria-hidden="true">&#127859;</span>
+        <h3>No recipes yet</h3>
+        <p>Recipes added by the admin will show up here.</p>
       </div>
     </div>
   </section>
@@ -127,12 +112,14 @@
 
   <section class="section">
     <div class="container">
+      <!-- [Phase 2] الـ CTA ده للزائر (Guest) بس: Create an account / Log in.
+           لو المستخدم عامل login، home.js بيغيّر النص والزرار لزرار واحد بيودّيه لصفحته الرئيسية حسب الـ role. -->
       <div class="cta-band">
         <div>
-          <h2>Keep the recipes you love</h2>
-          <p>Create a free account to build your favorites list.</p>
+          <h2 id="cta-title">Keep the recipes you love</h2>
+          <p id="cta-text">Create a free account to build your favorites list.</p>
         </div>
-        <div class="toolbar" style="margin:0">
+        <div class="toolbar" style="margin:0" id="cta-actions">
           <a class="btn btn-accent" href="signup.html">Create an account</a>
           <a class="btn btn-outline" href="login.html">Log in</a>
         </div>
@@ -158,17 +145,22 @@
       </div>
       <div>
         <h3>Account</h3>
-        <ul>
-          <li><a href="login.html">Log in</a></li>
-          <li><a href="signup.html">Sign up</a></li>
-          <li><a href="admin-dashboard.html">Admin area</a></li>
-        </ul>
+        <!-- [Phase 2] قايمة Account: رابط "Admin area" اتشال من هنا لأنه كان ظاهر للكل.
+             home.js بيملا القايمة حسب الـ role: Guest = Log in + Sign up، User = Logout، Admin = Admin area + Logout.
+             (لو عايزين نفس الفوتر في باقي الصفحات، انقلوا دالة renderFooterAccount من home.js لملف مشترك زي nav.js.) -->
+        <ul id="footer-account"></ul>
       </div>
     </div>
-    <p class="footer-bottom">&copy; 2026 Recipe Finder &middot; IS231 Web Technology, Cairo University &middot; Phase 1 prototype</p>
+    <!-- [Phase 2] اتشالت كلمة "Phase 1 prototype" وبقت "Phase 2". -->
+    <p class="footer-bottom">&copy; 2026 Recipe Finder &middot; IS231 Web Technology, Cairo University &middot; Phase 2</p>
   </div>
 </footer>
+
+<!-- [Phase 2] الـ scripts كلها خارجية (ممنوع كود جوه الصفحة). الترتيب مهم:
+     storage.js الأول، بعده auth.js، بعده nav.js (بيبني الـ navbar)، وآخر حاجة js/home.js بتاع الصفحة دي. -->
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/home.js"></script>
 </body>
 </html>
-
-
