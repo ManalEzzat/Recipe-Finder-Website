@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recipe details | Recipe Finder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/recipe-details.css">
+</head>
+<body>
+<a class="skip-link" href="#content">Skip to content</a>
+
+<header class="site-header">
+  <nav id="site-nav" class="navbar" aria-label="Main navigation"></nav>
+</header>
+
+<main id="content" hidden>
+
+  <section class="container page-header" id="not-found" hidden>
+    <h1 class="detail-title">Recipe not found</h1>
+    <p>This recipe does not exist or was removed by an administrator.</p>
+    <a class="btn btn-primary" href="recipes.html">&larr; Back to Recipes</a>
+  </section>
+
+  <div id="recipe-view" hidden>
+    <div class="container page-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> &rsaquo; <a href="recipes.html">Recipes</a> &rsaquo; <span id="crumb-name" aria-current="page"></span>
+      </nav>
+      <span class="badge" id="recipe-course"></span>
+      <h1 class="detail-title" id="recipe-name"></h1>
+      <p class="card-meta" id="recipe-meta"></p>
+
+      <div class="detail-actions">
+        <button type="button" class="btn btn-outline fav-btn" id="fav-btn" aria-pressed="false">&#9825; Add to Favorites</button>
+        <a class="btn btn-ghost" href="recipes.html">&larr; Back to Recipes</a>
+        <p class="alert alert-success fav-msg" id="fav-msg" role="status" hidden></p>
+      </div>
+    </div>
+
+    <div class="container">
+      <div class="detail-layout">
+        <aside aria-label="Photo and ingredients">
+          <img class="detail-photo" src="images/hero.jpg" alt="">
+          <section class="recipe-sheet" aria-labelledby="ing-title">
+            <h2 id="ing-title" style="font-size:1.4rem">Ingredients</h2>
+            <ul class="ingredient-list" id="ingredient-list"></ul>
+          </section>
+        </aside>
+
+        <article aria-labelledby="steps-title">
+          <h2 id="steps-title">Instructions</h2>
+          <ol class="steps" id="steps-list"></ol>
+        </article>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand"><img class="brand-logo" src="images/logo.png" alt=""><strong>Recipe Finder</strong></div>
+        <p>Find dishes by name, ingredient or course, and keep the ones you love in one place.</p>
+      </div>
+      <div>
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="recipes.html">Browse recipes</a></li>
+          <li><a href="favorites.html">My favorites</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Account</h3>
+        <ul>
+          <li><a href="login.html">Log in</a></li>
+          <li><a href="signup.html">Sign up</a></li>
+          <li><a href="admin-dashboard.html">Admin area</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-bottom">&copy; 2026 Recipe Finder &middot; IS231 Web Technology, Cairo University &middot; Phase 2</p>
+  </div>
+</footer>
+
+<script src="js/storage.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/nav.js"></script>
+<script src="js/recipe-details.js"></script>
+</body>
+</html>
