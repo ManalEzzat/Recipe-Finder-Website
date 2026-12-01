@@ -3,8 +3,8 @@
    and getSession, requireRole (auth.js). */
 
 // Table names: must match the keys used in storage.js (ask the teammate who wrote it).
-const RECIPES_TABLE = 'recipeFinder_recipes';
-const FAVORITES_TABLE = 'recipeFinder_favorites';
+const RECIPES_TABLE = 'recipes';
+const FAVORITES_TABLE = 'favorites';
 
 document.addEventListener('DOMContentLoaded', init);
 
