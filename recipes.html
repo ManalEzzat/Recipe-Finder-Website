@@ -12,29 +12,13 @@
 </head>
 <body>
 
+<!-- The navbar is built by JS/nav.js inside this placeholder -->
 <header class="site-header">
-  <nav class="navbar">
-    <a class="brand" href="index.html">
-      <img class="brand-logo" src="images/logo.png" alt="">Recipe Finder
-    </a>
-    <input type="checkbox" id="nav-user" class="nav-toggle-input">
-    <label for="nav-user" class="nav-toggle">
-      <span>&#9776;</span>
-    </label>
-    <ul class="nav-links">
-       <li><a href="index.html">Home</a></li>
-       <li><a href="recipes.html" aria-current="page">Browse recipes</a></li>
-       <li><a href="favorites.html">My favorites</a></li>
-       <li><a href="admin-dashboard.html">Admin Dashboard</a></li>
-    </ul>
-    <div class="nav-actions">
-      <span class="nav-user">Sara Ahmed<span class="role-tag">User</span></span>
-      <a class="btn btn-outline btn-sm" href="index.html">Log out</a>
-    </div>
-  </nav>
+  <nav id="site-nav" class="navbar" aria-label="Main navigation"></nav>
 </header>
 
-<main id="content">
+<!-- Hidden until the page guard in recipes.js passes -->
+<main id="content" hidden>
 
   <div class="container page-header">
     <nav class="breadcrumb">
@@ -48,12 +32,12 @@
 
     <!-- Search & Filters Form -->
     <section>
-      <form class="filters" action="recipes.html" method="get">
+      <form class="filters" id="filter-form">
         <div class="field">
           <label for="recipe-name">Recipe name</label>
           <input type="search" id="recipe-name" name="q" placeholder="e.g. Shakshuka, Om Ali...">
         </div>
-        
+
         <div class="field">
           <label for="recipe-ingredient">Ingredient</label>
           <input type="text" id="recipe-ingredient" name="ingredient" placeholder="e.g. eggs, rice, tomato...">
@@ -71,169 +55,28 @@
 
         <div class="form-actions">
           <button class="btn btn-primary" type="submit">Filter</button>
-          <a class="btn btn-ghost btn-sm" href="recipes.html">Reset</a>
+          <button class="btn btn-ghost btn-sm js-clear-filters" type="button">Clear filters</button>
         </div>
       </form>
     </section>
 
-    <!-- Toolbar & Results Counter -->
+    <!-- Toolbar & Results Counter (filled by JS) -->
     <div class="toolbar">
-      <h2>6 recipes available</h2>
-      <p class="muted">Showing sample catalogue items</p>
+      <h2 id="result-count"></h2>
     </div>
 
-    <!-- Recipe Cards Grid -->
+    <!-- Recipe cards are rendered here by JS -->
     <section>
-      <div class="grid grid-3">
-
-        <!-- Recipe Item 1 -->
-        <article class="card">
-          <div class="card-media">
-            <img src="images/recipes/shakshuka.jpg" alt="Shakshuka in a skillet">
-          </div>
-          <div class="card-body">
-            <span class="badge badge-main">Main Course</span>
-            <h3>Shakshuka</h3>
-            <p class="card-meta"><strong>Ingredients:</strong> Eggs, Tomato sauce, Cumin, Onion, Bell pepper</p>
-            <p class="muted">Poached eggs in a hearty, spiced tomato and pepper sauce served warm with fresh bread.</p>
-            <div class="card-actions">
-              <a class="btn btn-outline btn-sm" href="recipe-details.html">View details</a>
-              <div>
-                <input type="checkbox" id="fav-1" class="fav-input">
-                <label for="fav-1" class="btn btn-outline btn-sm fav-btn">
-                  <span class="fav-off">❤️ Favorite</span>
-                  <span class="fav-on">❤️ Saved</span>
-                </label>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Recipe Item 2 -->
-        <article class="card">
-          <div class="card-media">
-            <img src="images/recipes/vine-leaves.jpg" alt="Stuffed vine leaves with lemon">
-          </div>
-          <div class="card-body">
-            <span class="badge">Appetizer</span>
-            <h3>Stuffed vine leaves</h3>
-            <p class="card-meta"><strong>Ingredients:</strong> Grape leaves, Rice, Herbs, Olive oil, Lemon</p>
-            <p class="muted">Tender grape leaves rolled with spiced rice and herbs, drizzled with fresh lemon juice.</p>
-            <div class="card-actions">
-              <a class="btn btn-outline btn-sm" href="recipe-details.html">View details</a>
-              <div>
-                <input type="checkbox" id="fav-2" class="fav-input">
-                <label for="fav-2" class="btn btn-outline btn-sm fav-btn">
-                  <span class="fav-off">❤️ Favorite</span>
-                  <span class="fav-on">❤️ Saved</span>
-                </label>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Recipe Item 3 -->
-        <article class="card">
-          <div class="card-media">
-            <img src="images/recipes/om-ali.jpg" alt="Baked Om Ali dessert">
-          </div>
-          <div class="card-body">
-            <span class="badge badge-dessert">Dessert</span>
-            <h3>Om Ali</h3>
-            <p class="card-meta"><strong>Ingredients:</strong> Puff pastry, Milk, Cream, Mixed nuts, Raisins</p>
-            <p class="muted">Traditional Egyptian bread pudding baked with milk, cream, and crunchy toasted nuts.</p>
-            <div class="card-actions">
-              <a class="btn btn-outline btn-sm" href="recipe-details.html">View details</a>
-              <div>
-                <input type="checkbox" id="fav-3" class="fav-input">
-                <label for="fav-3" class="btn btn-outline btn-sm fav-btn">
-                  <span class="fav-off">❤️ Favorite</span>
-                  <span class="fav-on">❤️ Saved</span>
-                </label>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Recipe Item 4 -->
-        <article class="card">
-          <div class="card-media">
-            <img src="images/recipes/tabbouleh.jpg" alt="Tabbouleh salad">
-          </div>
-          <div class="card-body">
-            <span class="badge">Appetizer</span>
-            <h3>Tabbouleh salad</h3>
-            <p class="card-meta"><strong>Ingredients:</strong> Parsley, Bulgur wheat, Tomatoes, Mint, Olive oil</p>
-            <p class="muted">Refreshing Mediterranean salad finely chopped with herbs, lemon juice, and extra virgin olive oil.</p>
-            <div class="card-actions">
-              <a class="btn btn-outline btn-sm" href="recipe-details.html">View details</a>
-              <div>
-                <input type="checkbox" id="fav-4" class="fav-input">
-                <label for="fav-4" class="btn btn-outline btn-sm fav-btn">
-                  <span class="fav-off">❤️ Favorite</span>
-                  <span class="fav-on">❤️ Saved</span>
-                </label>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Recipe Item 5 -->
-        <article class="card">
-          <div class="card-media">
-            <img src="images/recipes/koshary.jpg" alt="Koshary">
-          </div>
-          <div class="card-body">
-            <span class="badge badge-main">Main Course</span>
-            <h3>Koshary</h3>
-            <p class="card-meta"><strong>Ingredients:</strong> Rice, Macaroni, Lentils, Chickpeas, Crispy onions, Spicy tomato sauce</p>
-            <p class="muted">Egypt's iconic street food layered with grains, legumes, garlic vinegar, and tangy sauce.</p>
-            <div class="card-actions">
-              <a class="btn btn-outline btn-sm" href="recipe-details.html">View details</a>
-              <div>
-                <input type="checkbox" id="fav-5" class="fav-input">
-                <label for="fav-5" class="btn btn-outline btn-sm fav-btn">
-                  <span class="fav-off">❤️ Favorite</span>
-                  <span class="fav-on">❤️ Saved</span>
-                </label>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Recipe Item 6 -->
-        <article class="card">
-          <div class="card-media">
-            <img src="images/recipes/basbousa.jpg" alt="Basbousa">
-          </div>
-          <div class="card-body">
-            <span class="badge badge-dessert">Dessert</span>
-            <h3>Basbousa</h3>
-            <p class="card-meta"><strong>Ingredients:</strong> Semolina, Yogurt, Butter, Sugar syrup, Almonds</p>
-            <p class="muted">Sweet semolina cake soaked in aromatic sugar syrup and topped with blanched almonds.</p>
-            <div class="card-actions">
-              <a class="btn btn-outline btn-sm" href="recipe-details.html">View details</a>
-              <div>
-                <input type="checkbox" id="fav-6" class="fav-input">
-                <label for="fav-6" class="btn btn-outline btn-sm fav-btn">
-                  <span class="fav-off">❤️ Favorite</span>
-                  <span class="fav-on">❤️ Saved</span>
-                </label>
-              </div>
-            </div>
-          </div>
-        </article>
-
-      </div>
+      <div class="grid grid-3" id="recipe-list"></div>
     </section>
 
-    <!-- Empty State Component -->
-    <div class="empty-state" style="display: none;">
+    <!-- Empty / No-results state (text set by JS) -->
+    <div class="empty-state" id="empty-state" hidden>
       <span class="icon">🔍</span>
-      <h3>No recipes match your search criteria</h3>
-      <p>Try searching for a different ingredient, recipe name, or reset your filter settings.</p>
+      <h3 id="empty-title"></h3>
+      <p id="empty-message"></p>
       <div>
-        <a class="btn btn-outline btn-sm" href="recipes.html">Clear all filters</a>
+        <button class="btn btn-outline btn-sm js-clear-filters" type="button">Clear all filters</button>
       </div>
     </div>
   </div>
@@ -266,9 +109,13 @@
         </ul>
       </div>
     </div>
-    <p class="footer-bottom">&copy; 2026 Recipe Finder &middot; IS231 Web Technology, Cairo University &middot; Phase 1 prototype</p>
+    <p class="footer-bottom">&copy; 2026 Recipe Finder &middot; IS231 Web Technology, Cairo University</p>
   </div>
 </footer>
+
+<script src="JS/storage.js"></script>
+<script src="JS/auth.js"></script>
+<script src="JS/nav.js"></script>
+<script src="JS/recipes.js"></script>
 </body>
 </html>
-
