@@ -23,18 +23,6 @@ function initFavorites() {
         });
     }
 
-    function getRecipeImage(course) {
-        if (course === 'Dessert') {
-            return 'images/recipes/om-ali.jpg';
-        }
-
-        if (course === 'Appetizer') {
-            return 'images/recipes/vine-leaves.jpg';
-        }
-
-        return 'images/recipes/shakshuka.jpg';
-    }
-
     function createCard(recipe) {
         const card = document.createElement('article');
         card.className = 'card favorite-card';
@@ -43,7 +31,7 @@ function initFavorites() {
         media.className = 'card-media';
 
         const image = document.createElement('img');
-        image.src = getRecipeImage(recipe.course);
+        image.src = imageForCourse(recipe.course);
         image.alt = recipe.name;
 
         media.appendChild(image);
@@ -141,3 +129,4 @@ function initFavorites() {
 
     renderFavorites();
 }
+
