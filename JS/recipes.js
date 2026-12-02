@@ -1,4 +1,5 @@
-/* recipes.js - Recipe browse and search page (user only). */
+/* recipes.js - Recipe browse and search page (user only).
+   Uses: getAll, find (storage.js), guardPage (auth.js) and imageForCourse (recipe-images.js). */
 
 // Table name WITHOUT the prefix: storage.js adds "recipeFinder_" by itself
 const BROWSE_TABLE = 'recipes';
@@ -33,9 +34,7 @@ function startPage() {
 
 // Returns true only if the recipe matches EVERY filter the user filled in.
 // name and ingredient are already trimmed and in lower case.
-function matchesFilters(recipe, name, ingredient, course)
- {
-
+function matchesFilters(recipe, name, ingredient, course) {
   // Recipe name: part of the word is enough ("chick" finds "Chicken soup")
   if (name !== '' && recipe.name.toLowerCase().indexOf(name) === -1) {
     return false;
@@ -108,6 +107,14 @@ function createCard(recipe) {
   const card = document.createElement('article');
   card.className = 'card';
 
+  // Image of the recipe's course (the same image for every recipe of that course)
+  const media = document.createElement('div');
+  media.className = 'card-media';
+  const image = document.createElement('img');
+  image.src = imageForCourse(recipe.course);
+  image.alt = recipe.name;
+  media.appendChild(image);
+
   const body = document.createElement('div');
   body.className = 'card-body';
 
@@ -158,6 +165,7 @@ function createCard(recipe) {
   body.appendChild(meta);
   body.appendChild(summary);
   body.appendChild(actions);
+  card.appendChild(media);
   card.appendChild(body);
   return card;
 }
