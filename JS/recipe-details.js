@@ -46,6 +46,7 @@ function renderRecipe(recipe) {
   badge.textContent = recipe.course;
   if (recipe.course === 'Main Course') badge.classList.add('badge-main');
   if (recipe.course === 'Dessert') badge.classList.add('badge-dessert');
+  document.getElementById('recipe-photo').src = imageForCourse(recipe.course);
 
   const ingredients = Array.isArray(recipe.ingredients) ? recipe.ingredients : [];
   document.getElementById('recipe-meta').textContent =
