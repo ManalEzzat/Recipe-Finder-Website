@@ -6,29 +6,43 @@ const BROWSE_TABLE = 'recipes';
 
 document.addEventListener('DOMContentLoaded', startPage);
 
+/** MANAL edit start page to allow admin access main dashboard and read course category from URL and put in select edit happen in line 13,17,18,23,24,25 **/
 function startPage() {
-  // 1) Page guard first. A guest goes to login, an admin goes to his own page.
-  //    If it passes, it also shows the <main hidden> content.
-  const session = guardPage('user');
+
+  // Allow both User and Admin to browse recipes
+  const session = guardPage();
   if (!session) return;
 
-  // 2) Events (no inline handlers in the HTML)
-  // The Filter button (or the Enter key) runs the search
+  // Read the course from the URL
+  const params = new URLSearchParams(window.location.search);
+  const selectedCourse = params.get('course');
+
+  // Set the selected course in the dropdown
+  const courseSelect = document.getElementById('recipe-course');
+
+  if (selectedCourse) {
+    courseSelect.value = selectedCourse;
+  }
+
+  // Filter form
   const form = document.getElementById('filter-form');
+
   form.addEventListener('submit', function (event) {
-    event.preventDefault(); // stay on the page, filter with JavaScript
+    event.preventDefault();
     showRecipes();
   });
 
-  // There are two "Clear filters" buttons (in the form and in the empty state)
+  // Clear filters buttons
   const clearButtons = document.querySelectorAll('.js-clear-filters');
+
   for (let i = 0; i < clearButtons.length; i++) {
     clearButtons[i].addEventListener('click', clearFilters);
   }
 
-  // 3) First display: an empty search shows every recipe
+  // Display recipes according to URL or selected filters
   showRecipes();
 }
+
 
 /* ---------- Filtering ---------- */
 
