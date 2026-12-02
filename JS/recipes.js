@@ -9,8 +9,8 @@ document.addEventListener('DOMContentLoaded', startPage);
 /** MANAL edit start page to allow admin access main dashboard and read course category from URL and put in select edit happen in line 13,17,18,23,24,25 **/
 function startPage() {
 
-  // Allow both User and Admin to browse recipes
-  const session = guardPage();
+  // Allow  User only to browse recipes
+  const session = guardPage('user');
   if (!session) return;
 
   // Read the course from the URL
