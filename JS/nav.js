@@ -1,27 +1,9 @@
-/* =====================================================================
-   nav.js  —  الـ navbar المشترك (بيتبني بالـ JavaScript حسب الـ role)
-   ---------------------------------------------------------------------
-   بدل 3 نسخ ثابتة (Guest / User / Admin) في كل صفحة، كل صفحة فيها مكان فاضي
-   وهذا الملف بيملاه:
 
-     <header class="site-header">
-       <nav id="site-nav" class="navbar" aria-label="Main navigation"></nav>
-     </header>
-
-   - Guest : Home + Login + Sign up
-   - User  : Home + Browse recipes + My favorites + اسم المستخدم + Logout
-   - Admin : Home + Admin Dashboard + Add recipe + اسم المستخدم + Logout
-
-   بيعتمد على auth.js (getSession و logout)، فلازم يتحمّل بعده.
-   الـ HTML بيتبني بـ createElement و textContent (مش innerHTML) عشان اسم
-   المستخدم لو فيه <script> ما يتنفذش.
-   ===================================================================== */
 
 (function () {
   'use strict';
 
-  /* ---------- 1) الروابط لكل role ---------- */
-
+ 
   const LINKS_BY_ROLE = {
     guest: [
       { text: 'Home', href: 'index.html' }
@@ -37,10 +19,7 @@
       { text: 'Add recipe', href: 'recipe-form.html' }
     ]
   };
-
-  /* ---------- 2) دوال مساعدة ---------- */
-
-  // بتعمل عنصر HTML بنص وخصائص (النص بـ textContent دايماً)
+ 
   function makeEl(tag, className, text) {
     const el = document.createElement(tag);
     if (className) el.className = className;
@@ -48,24 +27,21 @@
     return el;
   }
 
-  // اسم الصفحة الحالية (مثلاً recipes.html) عشان نعلّم اللينك بتاعها
-  function currentPageName() {
+   function currentPageName() {
     const name = window.location.pathname.split('/').pop();
     return name || 'index.html';
   }
 
-  // بتعمل <a> بكلاس زرار (للـ Login / Sign up / Logout)
-  function makeButtonLink(text, href, className) {
+   function makeButtonLink(text, href, className) {
     const a = makeEl('a', className, text);
     a.href = href;
     return a;
   }
 
-  /* ---------- 3) بناء الـ navbar ---------- */
-
+ 
   function buildNav() {
     const nav = document.getElementById('site-nav');
-    if (!nav) return; // الصفحة مفيهاش navbar placeholder
+    if (!nav) return;  
 
     const session = getSession();
     const role = session ? session.role : 'guest';
@@ -73,9 +49,8 @@
 
     nav.className = 'navbar';
     nav.setAttribute('aria-label', 'Main navigation');
-    nav.textContent = ''; // نفضّي أي محتوى قديم قبل ما نبني
+    nav.textContent = ''; 
 
-    // (أ) اللوجو واسم الموقع
     const brand = makeEl('a', 'brand');
     brand.href = 'index.html';
     const logo = makeEl('img', 'brand-logo');
@@ -85,7 +60,6 @@
     brand.appendChild(document.createTextNode('Recipe Finder'));
     nav.appendChild(brand);
 
-    // (ب) زرار القايمة للموبايل (checkbox + label بدون JavaScript إضافي)
     const toggleInput = makeEl('input', 'nav-toggle-input');
     toggleInput.type = 'checkbox';
     toggleInput.id = 'nav-main';
@@ -98,8 +72,7 @@
     nav.appendChild(toggleInput);
     nav.appendChild(toggleLabel);
 
-    // (ج) روابط الصفحات الخاصة بالـ role، مع تعليم الصفحة الحالية
-    const list = makeEl('ul', 'nav-links');
+     const list = makeEl('ul', 'nav-links');
     const here = currentPageName();
     links.forEach(function (link) {
       const li = document.createElement('li');
@@ -111,13 +84,12 @@
     });
     nav.appendChild(list);
 
-    // (د) الجزء اللي على اليمين: Login/Sign up للـ Guest، أو الاسم + Logout
     const actions = makeEl('div', 'nav-actions');
     if (session) {
       actions.appendChild(makeEl('span', 'nav-user', session.username));
       const logoutLink = makeButtonLink('Logout', 'login.html', 'btn btn-ghost btn-sm');
       logoutLink.addEventListener('click', function (event) {
-        event.preventDefault(); // نمنع الانتقال العادي ونعمل logout الأول
+        event.preventDefault(); 
         logout();
       });
       actions.appendChild(logoutLink);
@@ -127,10 +99,7 @@
     }
     nav.appendChild(actions);
   }
-
-  /* ---------- 4) التشغيل ---------- */
-
-  // لو الصفحة لسه بتتحمّل نستنى، وإلا نبني فوراً
+ا
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', buildNav);
   } else {
