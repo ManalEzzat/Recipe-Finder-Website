@@ -1,0 +1,17 @@
+<nav class="navbar">
+    <div class="nav-inner container">
+        <a class="brand" href="{% url 'recipes:home' %}">Recipe Hub</a>
+        <div class="nav-links">
+            <a href="{% url 'recipes:home' %}">Home</a>
+            {% if user.is_authenticated %}
+                {% if user.role == "admin" %}
+                    <a href="{% url 'admin:index' %}">Admin</a>
+                {% endif %}
+                <span class="welcome">Hello, {{ user.username }}</span>
+                <a href="{% url 'admin:logout' %}">Log out</a>
+            {% else %}
+                <a href="{% url 'admin:login' %}">Log in</a>
+            {% endif %}
+        </div>
+    </div>
+</nav>
