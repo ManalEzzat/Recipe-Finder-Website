@@ -1,8 +1,14 @@
 from django.urls import path
+from recipes.views.browse import recipe_browse
+from recipes.views.favorites import favorite_add, favorite_remove, favorites
 from recipes.views.home import home
 
 app_name = "recipes"
 
 urlpatterns = [
     path("", home, name="home"),
+    path("recipes/", recipe_browse, name="recipe_browse"),
+    path("favorites/", favorites, name="favorites"),
+    path("favorites/<int:pk>/add/", favorite_add, name="favorite_add"),
+    path("favorites/<int:pk>/remove/", favorite_remove, name="favorite_remove"),
 ]

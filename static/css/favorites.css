@@ -1,0 +1,13 @@
+.favorites-heading { padding-top: 40px; }
+.favorite-actions { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.favorite-actions a { color: var(--accent-dark); font-weight: 700; }
+.remove-form { margin: 0 0 0 auto; }
+.remove-form button {
+    background: #fff;
+    border: 1px solid var(--accent);
+    color: var(--accent-dark);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font: inherit;
+    cursor: pointer;
+}
