@@ -1,17 +1,201 @@
-.detail-title { margin: .5rem 0 .6rem; font-size: clamp(2rem, 4.5vw, 3rem); }
-
-.detail-photo {
-  width: 100%;
-  height: 300px;
-  object-fit: cover;
-  border-radius: var(--radius);
-  box-shadow: var(--shadow);
-  margin-bottom: 1.5rem;
+.page-header {
+    padding: 36px 0 28px;
 }
 
-.detail-actions { display: flex; flex-wrap: wrap; gap: .75rem; align-items: center; margin-top: 1.2rem; }
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+    color: var(--muted);
+    font-size: .9rem;
+}
 
-.fav-btn[aria-pressed="true"] { background: var(--saffron-tint); border-color: var(--saffron); color: #7a5300; }
+.breadcrumb a {
+    color: var(--accent-dark);
+    font-weight: 600;
+    text-decoration: none;
+}
 
-.steps li::marker { font-weight: 800; color: var(--basil-dark); }
-.steps { font-size: 1.08rem; }
+.breadcrumb a:hover {
+    text-decoration: underline;
+}
+
+.badge {
+    display: inline-block;
+    background: #f8e9e1;
+    color: var(--accent-dark);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: .78rem;
+    font-weight: 700;
+}
+
+.detail-title {
+    margin: 12px 0 8px;
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    line-height: 1.12;
+}
+
+.detail-meta {
+    margin: 0 0 12px;
+    color: var(--muted);
+    font-size: .92rem;
+}
+
+.detail-description {
+    max-width: 760px;
+    margin: 0;
+    color: var(--muted);
+    font-size: 1.02rem;
+}
+
+.detail-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    align-items: center;
+    margin-top: 22px;
+}
+
+.detail-actions form {
+    margin: 0;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: .94rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.btn-outline {
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    color: #fff;
+}
+
+.btn-outline:hover {
+    background: var(--accent-dark);
+    border-color: var(--accent-dark);
+}
+
+.fav-btn[aria-pressed="true"] {
+    background: #f8e9e1;
+    border-color: var(--accent);
+    color: var(--accent-dark);
+}
+
+.fav-btn[aria-pressed="true"]:hover {
+    background: #f3d7c8;
+}
+
+.btn-ghost {
+    background: #fff;
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-weight: 600;
+}
+
+.btn-ghost:hover {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+}
+
+.detail-layout {
+    display: grid;
+    grid-template-columns: minmax(280px, 360px) 1fr;
+    gap: 28px;
+    align-items: start;
+    padding-bottom: 70px;
+}
+
+.detail-photo {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    box-shadow: 0 5px 20px rgba(40, 35, 25, .05);
+    margin-bottom: 20px;
+    display: block;
+}
+
+.recipe-sheet,
+.steps-card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 5px 20px rgba(40, 35, 25, .035);
+}
+
+.recipe-sheet h2,
+.steps-card h2 {
+    margin: 0 0 16px;
+    font-size: 1.35rem;
+}
+
+.ingredient-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.ingredient-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.ingredient-list li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.ingredient-list li span:first-child {
+    font-weight: 600;
+}
+
+.ingredient-list li span:last-child {
+    color: var(--muted);
+    font-size: .92rem;
+    text-align: right;
+}
+
+.steps {
+    margin: 0;
+    padding-left: 22px;
+    font-size: 1.02rem;
+}
+
+.steps li {
+    margin-bottom: 14px;
+    padding-left: 6px;
+}
+
+.steps li:last-child {
+    margin-bottom: 0;
+}
+
+.steps li::marker {
+    font-weight: 800;
+    color: var(--accent-dark);
+}
+
+@media (max-width: 768px) {
+    .detail-layout {
+        grid-template-columns: 1fr;
+    }
+}
