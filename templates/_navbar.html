@@ -8,7 +8,8 @@
                     <a href="{% url 'recipes:recipe_browse' %}">Browse Recipes</a>
                     <a href="{% url 'recipes:favorites' %}">My Favorites</a>
                 {% elif user.role == "admin" %}
-                    <a href="{% url 'admin:index' %}">Admin</a>
+                    <a href="{% url 'recipes:admin_recipe_list' %}">Admin Dashboard</a>
+                    <a href="{% url 'recipes:admin_recipe_add' %}">Add Recipe</a>
                 {% endif %}
                 <span class="welcome">Hello, {{ user.username }}</span>
                 <form class="nav-logout" method="post" action="{% url 'accounts:logout' %}">

@@ -3,32 +3,68 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Recipe Hub - Project Cover</title>
+<title>Recipe Finder (Recipe Hub) - Project Cover</title>
 <style>
-  body { margin:0; min-height:100vh; display:grid; place-items:center; background:#faf8f3; color:#25251f; font-family:Segoe UI,Arial,sans-serif; }
-  .cover { width:min(760px, calc(100% - 48px)); min-height:520px; padding:64px; box-sizing:border-box; background:#fff; border:1px solid #e9e4da; border-top:9px solid #d46b45; display:flex; flex-direction:column; justify-content:space-between; }
-  .eyebrow { color:#a94e30; letter-spacing:.18em; font-weight:700; font-size:12px; }
-  h1 { font-size:54px; line-height:1.05; margin:18px 0 8px; }
-  h2 { font-size:22px; font-weight:500; color:#74746c; margin:0; }
-  .details { line-height:2; margin-top:45px; }
-  .footer { border-top:1px solid #e9e4da; padding-top:18px; color:#74746c; font-size:13px; }
-  @media print { body { background:white; } .cover { border:0; border-top:9px solid #d46b45; width:100%; min-height:95vh; } }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:#faf8f3; color:#25251f; font-family:Segoe UI,Arial,sans-serif; padding:24px 0; box-sizing:border-box; }
+  .cover { width:min(780px, calc(100% - 48px)); padding:52px 56px; box-sizing:border-box; background:#fff; border:1px solid #e9e4da; border-top:9px solid #d46b45; display:flex; flex-direction:column; justify-content:space-between; gap:28px; }
+  .eyebrow { color:#a94e30; letter-spacing:.14em; font-weight:700; font-size:12px; text-transform:uppercase; }
+  .sub-meta { color:#74746c; font-size:14px; margin:6px 0 0; }
+  h1 { font-size:44px; line-height:1.08; margin:16px 0 6px; }
+  h2 { font-size:19px; font-weight:500; color:#74746c; margin:0; }
+  h3 { font-size:16px; margin:24px 0 10px; color:#25251f; }
+  .info-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:10px 24px; margin-top:24px; padding:16px 18px; background:#faf8f3; border:1px solid #e9e4da; border-radius:10px; font-size:14px; }
+  .info-item strong { color:#25251f; }
+  .info-item span { color:#55554e; }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th, td { text-align:left; padding:10px 12px; border-bottom:1px solid #e9e4da; }
+  th { background:#faf8f3; color:#25251f; font-weight:700; }
+  tbody tr:last-child td { border-bottom:0; }
+  .footer { border-top:1px solid #e9e4da; padding-top:16px; color:#74746c; font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+  @media (max-width: 600px) { .cover { padding:32px 24px; } .info-grid { grid-template-columns:1fr; } h1 { font-size:34px; } }
+  @media print { body { background:white; padding:0; } .cover { border:0; border-top:9px solid #d46b45; width:100%; min-height:95vh; } }
 </style>
 </head>
 <body>
   <main class="cover">
     <section>
-      <div class="eyebrow">PROJECT 1 · DJANGO WEB APPLICATION</div>
-      <h1>Recipe Hub</h1>
+      <div class="eyebrow">Cairo University · Faculty of Computing &amp; Artificial Intelligence</div>
+      <p class="sub-meta">Department of Information Systems · IS231 Web Technology · Project Phase 3 (Django)</p>
+      <h1>Recipe Finder (Recipe Hub)</h1>
       <h2>Cook · Share · Enjoy</h2>
-      <div class="details">
-        <strong>Member 1 — Project Foundation &amp; Integration</strong><br>
-        Team members: [Add names and IDs]<br>
-        Course / Instructor: [Add details]<br>
-        Submission date: [Add date]
+
+      <div class="info-grid">
+        <div class="info-item"><strong>Project Name:</strong> <span>Recipe Finder</span></div>
+        <div class="info-item"><strong>Project Number:</strong> <span>1</span></div>
+        <div class="info-item"><strong>Group Number:</strong> <span>7</span></div>
+        <div class="info-item"><strong>TA Name:</strong> <span>Ahmed Abdelaziz</span></div>
+        <div class="info-item"><strong>Academic Year:</strong> <span>2026–2027, First Semester</span></div>
+        <div class="info-item"><strong>Course:</strong> <span>IS231 Web Technology</span></div>
       </div>
+
+      <h3>Team Members</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Student Name</th>
+            <th>Student ID</th>
+            <th>Role</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Manal Ezzat Ahmed</td><td>20242450</td><td>Team Leader</td></tr>
+          <tr><td>2</td><td>Sayed Mohamed Sayed</td><td>20240255</td><td>Member</td></tr>
+          <tr><td>3</td><td>Mohamed Ayman Mohamed</td><td>20240480</td><td>Member</td></tr>
+          <tr><td>4</td><td>Sara Samy Mohamed</td><td>20242147</td><td>Member</td></tr>
+          <tr><td>5</td><td>Yousef Khaled Hussain</td><td>20243066</td><td>Member</td></tr>
+          <tr><td>6</td><td>Sama Alaa Mohamed</td><td>20242169</td><td>Member</td></tr>
+        </tbody>
+      </table>
     </section>
-    <div class="footer">Python · Django · SQLite · HTML · CSS</div>
+    <div class="footer">
+      <span>Python · Django · SQLite · HTML · CSS · JavaScript</span>
+      <span>IS231 Web Technology · Cairo University</span>
+    </div>
   </main>
 </body>
 </html>

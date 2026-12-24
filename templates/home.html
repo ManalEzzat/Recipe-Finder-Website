@@ -12,6 +12,11 @@
             <a class="hero-btn-primary" href="{% url 'recipes:recipe_browse' %}">Browse Recipes</a>
             <a class="hero-btn-secondary" href="{% url 'recipes:favorites' %}">My Favorites</a>
         </div>
+    {% elif user.is_authenticated and user.role == "admin" %}
+        <div class="hero-actions">
+            <a class="hero-btn-primary" href="{% url 'recipes:admin_recipe_list' %}">Admin Dashboard</a>
+            <a class="hero-btn-secondary" href="{% url 'recipes:admin_recipe_add' %}">+ Add New Recipe</a>
+        </div>
     {% endif %}
 </section>
 

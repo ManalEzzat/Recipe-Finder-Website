@@ -37,7 +37,7 @@ Developed as **Project 1 (Phase 3 — Django Web Application)** for **IS231 Web 
 ## Key Features
 
 ### 1. Public Home Page
-- Displays a landing hero section with quick action links (`Browse Recipes` and `My Favorites`) for signed-in regular users.
+- Displays a landing hero section with role-based quick action links (`Browse Recipes` / `My Favorites` for signed-in regular users, and `Admin Dashboard` / `+ Add New Recipe` for signed-in administrators).
 - Lists the latest recipes stored in the database (ordered newest first), showing each recipe's course tag, ingredient count, short description, and author.
 
 ### 2. Accounts & Role-Based Authentication (`accounts`)
@@ -47,7 +47,7 @@ Developed as **Project 1 (Phase 3 — Django Web Application)** for **IS231 Web 
   - Enforces strong passwords via `RecipePasswordValidator` (at least 8 characters, including an uppercase letter, a lowercase letter, and a number).
   - Includes real-time, debounced client-side availability checks using `fetch` against JSON endpoints (`/accounts/check-username/` and `/accounts/check-email/`).
 - **Log In (`/accounts/login/`):**
-  - Role-aware post-login redirection (`user` → Browse Recipes; `admin` → Admin Recipe List, falling back to Home).
+  - Role-aware post-login redirection (`user` → `/recipes/` Browse Recipes; `admin` → `/manage/recipes/` Admin Dashboard).
   - Unified error message for invalid credentials and client-side required-field validation.
 - **Log Out (`/accounts/logout/`):** CSRF-protected `POST`-only logout.
 - **Session & Role Security:** Sessions expire when the browser closes (`SESSION_EXPIRE_AT_BROWSER_CLOSE = True`), and protected views use the `@role_required` decorator to restrict access by role (`403 Forbidden` on role mismatch).
@@ -71,9 +71,12 @@ Developed as **Project 1 (Phase 3 — Django Web Application)** for **IS231 Web 
 - Supports `POST`-only add/remove endpoints with a JavaScript confirmation dialog before removing a saved recipe.
 
 ### 6. Admin Recipe Management & Django Admin
+- **Custom Admin Dashboard (`/manage/recipes/` — `admin` role):**
+  - Displays summary cards for total recipes and counts by course (`Appetizer`, `Main Course`, `Dessert`) alongside a full recipe management table.
+  - Supports full **CRUD** operations (`Add`, `Edit`, `Delete`) using atomic database transactions with `RecipeForm` and `IngredientFormSet`.
+  - Enforces minimum 1 ingredient, case-insensitive unique recipe names, and case-insensitive unique ingredient names per recipe, backed by dynamic JavaScript ingredient row management (`static/js/recipes/admin/recipe-form.js`).
+  - Delete confirmation page displays cascaded ingredient and user favorite counts before permanently deleting a recipe.
 - **Django Admin (`/admin/`):** Registered admin interfaces for `User` (with role display/filtering), `Recipe` (with `IngredientInline`), `Ingredient`, and `Favorite`.
-- **Custom Admin Module (`recipes/views/admin_recipes.py`):** Includes a complete custom admin dashboard and CRUD workflow (`admin_recipe_list`, `admin_recipe_add`, `admin_recipe_edit`, `admin_recipe_delete`), summary statistics by course, atomic saves with `RecipeForm` and `IngredientFormSet` (minimum 1 ingredient, case-insensitive unique ingredient names per recipe, dynamic JavaScript ingredient row management), and delete confirmation displaying cascaded ingredient and favorite counts.
-  > **Note:** The custom admin views, forms, templates (`templates/recipes/admin/`), and script (`static/js/recipes/admin/recipe-form.js`) are implemented in the codebase; the active URL patterns in `recipes/urls.py` currently wire the public and user routes, while `/admin/` serves Django's built-in admin interface.
 
 ---
 
@@ -119,6 +122,10 @@ Developed as **Project 1 (Phase 3 — Django Web Application)** for **IS231 Web 
 | `/favorites/` | `GET` | `recipes:favorites` | `user` | List current user's favorite recipes |
 | `/favorites/<int:pk>/add/` | `POST` | `recipes:favorite_add` | `user` | Add recipe to favorites |
 | `/favorites/<int:pk>/remove/` | `POST` | `recipes:favorite_remove` | `user` | Remove recipe from favorites |
+| `/manage/recipes/` | `GET` | `recipes:admin_recipe_list` | `admin` | Admin dashboard & recipe catalogue table |
+| `/manage/recipes/add/` | `GET`, `POST` | `recipes:admin_recipe_add` | `admin` | Create a new recipe with ingredients |
+| `/manage/recipes/<int:pk>/edit/` | `GET`, `POST` | `recipes:admin_recipe_edit` | `admin` | Edit an existing recipe and its ingredients |
+| `/manage/recipes/<int:pk>/delete/` | `GET`, `POST` | `recipes:admin_recipe_delete` | `admin` | Confirm and delete a recipe |
 | `/accounts/signup/` | `GET`, `POST` | `accounts:signup` | Guest | Create a new account |
 | `/accounts/login/` | `GET`, `POST` | `accounts:login` | Guest | Log in to an existing account |
 | `/accounts/logout/` | `POST` | `accounts:logout` | Authenticated | Log out current user |
@@ -154,7 +161,7 @@ Recipe-Finder-Website/
 │   ├── views/                      # home, browse, details, favorites, admin_recipes
 │   ├── admin.py
 │   ├── models.py                   # Recipe, Ingredient, Favorite
-│   ├── tests.py                    # HomePageTests
+│   ├── tests.py                    # HomePageTests & AdminRecipeTests
 │   └── urls.py
 ├── static/
 │   ├── css/                        # style, accounts, browse, details, favorites, admin
