@@ -25,11 +25,12 @@ Developed as **Project 1 (Phase 3 — Django Web Application)** for **IS231 Web 
 | # | Student Name | Student ID | Role |
 | :-: | :--- | :---: | :--- |
 | 1 | Manal Ezzat Ahmed | `20242450` | Team Leader |
-| 2 | Mohamed Ayman Mohamed | `20240480` | Member |
-| 3 | Sara Samy Mohamed | `20242147` | Member |
-| 4 | Yousef Khaled Hussain | `20243066` | Member |
-| 5 | Sama Alaa Mohamed | `20242169` | Member |
-| 6 | Sayed Mohamed Sayed | `20240255` | Member |
+| 2 | Sayed Mohamed Sayed | `20240255` | Member |
+| 3 | Mohamed Ayman Mohamed | `20240480` | Member |
+| 4 | Sara Samy Mohamed | `20242147` | Member |
+| 5 | Yousef Khaled Hussain | `20243066` | Member |
+| 6 | Sama Alaa Mohamed | `20242169` | Member |
+
 
 ---
 
