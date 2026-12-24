@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Admin Dashboard | Recipe Hub{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-page">
+    <div class="page-header">
+        <div>
+            <nav class="breadcrumb">
+                <a href="{% url 'recipes:home' %}">Home</a> / <span>Admin Dashboard</span>
+            </nav>
+            <h1>Admin Dashboard</h1>
+            <p>Manage recipes, view catalogue information, and keep your recipe collection organized.</p>
+        </div>
+    </div>
+
+    <section class="dashboard-summary">
+        <h2>Overview</h2>
+        <div class="summary-grid">
+            <article class="summary-card">
+                <span class="summary-icon">📚</span>
+                <h3>Total Recipes</h3>
+                <p class="summary-number">{{ total_recipes }}</p>
+            </article>
+            <article class="summary-card">
+                <span class="summary-icon">🥗</span>
+                <h3>Appetizers</h3>
+                <p class="summary-number">{{ appetizer_count }}</p>
+            </article>
+            <article class="summary-card">
+                <span class="summary-icon">🍲</span>
+                <h3>Main Courses</h3>
+                <p class="summary-number">{{ main_count }}</p>
+            </article>
+            <article class="summary-card">
+                <span class="summary-icon">🍰</span>
+                <h3>Desserts</h3>
+                <p class="summary-number">{{ dessert_count }}</p>
+            </article>
+        </div>
+    </section>
+
+    <section class="recipe-management">
+        <div class="management-heading">
+            <div>
+                <h2>Recipe Management</h2>
+                <p class="muted">View, add, edit, and delete recipes.</p>
+            </div>
+            <a class="btn btn-primary" href="{% url 'recipes:admin_recipe_add' %}">+ Add New Recipe</a>
+        </div>
+
+        {% if recipes %}
+        <div class="table-container">
+            <table class="recipes-table">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for recipe in recipes %}
+                    <tr>
+                        <td>{{ recipe.pk }}</td>
+                        <td>{{ recipe.name }}</td>
+                        <td>
+                            <span class="course-tag {% if recipe.course == 'Main Course' %}main-tag{% elif recipe.course == 'Dessert' %}dessert-tag{% else %}appetizer-tag{% endif %}">{{ recipe.course }}</span>
+                        </td>
+                        <td>
+                            <div class="table-actions">
+                                <a class="btn btn-outline btn-sm" href="{% url 'recipes:admin_recipe_edit' recipe.pk %}">Edit</a>
+                                <a class="btn btn-danger btn-sm" href="{% url 'recipes:admin_recipe_delete' recipe.pk %}">Delete</a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state">
+            <span class="icon">🍽️</span>
+            <h3>No recipes yet</h3>
+            <p>The catalogue is empty. Use the Add New Recipe button to create the first recipe.</p>
+        </div>
+        {% endif %}
+    </section>
+</div>
+{% endblock %}

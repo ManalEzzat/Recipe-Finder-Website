@@ -1,0 +1,89 @@
+.auth-wrap {
+    display: flex;
+    justify-content: center;
+    padding: 48px 0 72px;
+}
+.auth-card {
+    width: min(460px, 100%);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 32px 28px;
+    box-shadow: 0 5px 20px rgba(40, 35, 25, .035);
+}
+.auth-card h1 {
+    margin: 6px 0 8px;
+    font-size: 2rem;
+    line-height: 1.1;
+}
+.auth-lead {
+    color: var(--muted);
+    margin: 0 0 22px;
+}
+.field {
+    margin-bottom: 16px;
+}
+.field label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 6px;
+}
+.field input,
+.field select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    background: #fff;
+    color: var(--ink);
+}
+.field input:focus,
+.field select:focus {
+    outline: 2px solid var(--accent);
+    border-color: transparent;
+}
+.field :is(input, textarea):not([type="checkbox"], [type="hidden"]):invalid:not(:placeholder-shown),
+.field select:invalid {
+    border-color: #c2412d;
+    box-shadow: 0 0 0 4px rgba(194, 65, 45, .14);
+}
+.field :is(input, textarea):not([type="checkbox"], [type="hidden"]):valid:not(:placeholder-shown),
+.field select:valid {
+    border-color: #1f6b45;
+}
+.help {
+    margin: 6px 0 0;
+    color: var(--muted);
+    font-size: .85rem;
+}
+.field-errors {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    color: #a33b24;
+    font-size: .9rem;
+}
+.auth-submit {
+    width: 100%;
+    margin-top: 8px;
+    padding: 12px 16px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+.auth-submit:hover {
+    background: var(--accent-dark);
+}
+.auth-switch {
+    margin: 18px 0 0;
+    text-align: center;
+    color: var(--muted);
+}
+.auth-switch a {
+    color: var(--accent-dark);
+    font-weight: 700;
+}

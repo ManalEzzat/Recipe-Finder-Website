@@ -1,0 +1,131 @@
+.browse-heading {
+    padding-top: 40px;
+}
+
+.search-panel {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 24px;
+    margin-bottom: 28px;
+    box-shadow: 0 5px 20px rgba(40, 35, 25, .035);
+}
+
+.search-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+}
+
+.search-field label {
+    display: block;
+    font-weight: 700;
+    font-size: .9rem;
+    margin-bottom: 6px;
+}
+
+.search-field input,
+.search-field select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    font: inherit;
+    background: #fff;
+    color: var(--ink);
+}
+
+.search-field input:focus,
+.search-field select:focus {
+    outline: 2px solid var(--accent);
+    border-color: transparent;
+}
+
+.field-error-box .errorlist {
+    margin: 6px 0 0;
+    padding-left: 18px;
+    color: #a33b24;
+    font-size: .88rem;
+}
+
+.search-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+    flex-wrap: wrap;
+}
+
+.btn-primary {
+    display: inline-block;
+    padding: 10px 22px;
+    border: 0;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: var(--accent-dark);
+}
+
+.btn-secondary {
+    display: inline-block;
+    padding: 9px 18px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.btn-secondary:hover {
+    border-color: var(--accent);
+    color: var(--accent-dark);
+}
+
+.browse-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.details-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--accent-dark);
+    font: inherit;
+    font-size: .85rem;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.details-link:hover {
+    background: #f8e9e1;
+}
+
+.details-link-disabled {
+    opacity: .65;
+    cursor: not-allowed;
+}
+
+.details-link-disabled:hover {
+    background: #fff;
+}
+
+.details-icon {
+    line-height: 1;
+}

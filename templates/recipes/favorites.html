@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}My Favorites | Recipe Hub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/favorites.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="section-heading favorites-heading">
+    <div>
+        <h2>My favorite recipes</h2>
+        <p>Your saved recipes in one place.</p>
+    </div>
+    <span class="recipe-count">{{ favorites|length }} saved</span>
+</section>
+
+{% if favorites %}
+    <div class="recipe-grid">
+        {% for favorite in favorites %}
+            {% with recipe=favorite.recipe %}
+            <article class="recipe-card">
+                <div class="card-top">
+                    <span class="course-tag">{{ recipe.get_course_display }}</span>
+                    <span class="ingredient-count">{{ recipe.ingredients.all|length }} ingredients</span>
+                </div>
+                <h3>{{ recipe.name }}</h3>
+                <p class="description">{{ recipe.description|truncatewords:24 }}</p>
+                <div class="card-meta favorite-actions">
+                    {% url 'recipes:recipe_details' recipe.pk as details_url %}
+                    {% if details_url %}
+                        <a href="{{ details_url }}">View details</a>
+                    {% endif %}
+                    <form class="remove-form" method="post" action="{% url 'recipes:favorite_remove' recipe.pk %}">
+                        {% csrf_token %}
+                        <button type="submit">Remove ❤️</button>
+                    </form>
+                </div>
+            </article>
+            {% endwith %}
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <h3>You haven't saved any recipes yet.</h3>
+        <p>Explore our recipes and save your favorites to find them here.</p>
+        <a href="{% url 'recipes:recipe_browse' %}">Browse recipes</a>
+    </div>
+{% endif %}
+{% endblock %}
+
+{% block extra_js %}
+<script src="{% static 'js/recipes/favorites.js' %}"></script>
+{% endblock %}

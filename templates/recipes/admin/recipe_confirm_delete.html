@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Delete recipe | Recipe Hub{% endblock %}
+
+{% block extra_css %}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{% static 'css/admin.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="admin-page">
+    <div class="form-card confirm-box">
+        <h2>Delete recipe</h2>
+
+        <p>Are you sure you want to delete <strong>{{ recipe.name }}</strong>?</p>
+        <p class="warning">
+            This action is permanent. It will also delete its
+            {{ ingredient_count }} ingredient(s) and remove it from
+            {{ favorite_count }} user favorite(s).
+        </p>
+
+        <form method="post" class="form-actions">
+            {% csrf_token %}
+            <button type="submit" class="btn btn-danger">Yes, delete</button>
+            <a class="btn btn-outline" href="{% url 'recipes:admin_recipe_list' %}">Cancel</a>
+        </form>
+    </div>
+</div>
+{% endblock %}

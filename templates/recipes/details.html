@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}{{ recipe.name }} | Recipe Finder{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/details.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="{% url 'recipes:home' %}">Home</a> &rsaquo; <a href="{% url 'recipes:recipe_browse' %}">Recipes</a> &rsaquo; <span aria-current="page">{{ recipe.name }}</span>
+  </nav>
+  <span class="badge{% if recipe.course == 'Main Course' %} badge-main{% elif recipe.course == 'Dessert' %} badge-dessert{% endif %}">{{ recipe.get_course_display }}</span>
+  <h1 class="detail-title">{{ recipe.name }}</h1>
+  <p class="detail-meta">{{ ingredients|length }} ingredient{{ ingredients|length|pluralize }}</p>
+  <p class="detail-description">{{ recipe.description }}</p>
+
+  <div class="detail-actions">
+    <form method="post" action="{% url 'recipes:recipe_details' recipe.pk %}">
+      {% csrf_token %}
+      <input type="hidden" name="action" value="{% if is_favorite %}remove{% else %}add{% endif %}">
+      <button type="submit" class="btn btn-outline fav-btn" aria-pressed="{% if is_favorite %}true{% else %}false{% endif %}">
+        {% if is_favorite %}&#9733; Remove from favorites{% else %}&#9825; Add to Favorites{% endif %}
+      </button>
+    </form>
+    <a class="btn btn-ghost" href="{% url 'recipes:recipe_browse' %}">&larr; Back to Recipes</a>
+    {% if is_favorite %}<a class="btn btn-ghost" href="{% url 'recipes:favorites' %}">View My favorites</a>{% endif %}
+  </div>
+</section>
+
+<div class="detail-layout">
+  <aside aria-label="Photo and ingredients">
+    <img class="detail-photo" src="{% static 'images/hero.jpg' %}" alt="{{ recipe.name }}">
+    <section class="recipe-sheet" aria-labelledby="ing-title">
+      <h2 id="ing-title">Ingredients</h2>
+      <ul class="ingredient-list">
+        {% for item in ingredients %}
+          <li><span>{{ item.name }}</span><span>{{ item.quantity }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+  </aside>
+
+  <article class="steps-card" aria-labelledby="steps-title">
+    <h2 id="steps-title">Instructions</h2>
+    <ol class="steps">
+      {% for line in recipe.instructions.splitlines %}
+        {% if line.strip %}<li>{{ line.strip }}</li>{% endif %}
+      {% endfor %}
+    </ol>
+  </article>
+</div>
+{% endblock %}

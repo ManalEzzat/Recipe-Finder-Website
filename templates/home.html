@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Home | Recipe Hub{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <p class="eyebrow">COOK · SHARE · ENJOY</p>
+    <h1>Find your next favorite recipe.</h1>
+    <p>Explore dishes shared by the Recipe Hub community.</p>
+    {% if user.is_authenticated and user.role == "user" %}
+        <div class="hero-actions">
+            <a class="hero-btn-primary" href="{% url 'recipes:recipe_browse' %}">Browse Recipes</a>
+            <a class="hero-btn-secondary" href="{% url 'recipes:favorites' %}">My Favorites</a>
+        </div>
+    {% endif %}
+</section>
+
+<section class="section-heading">
+    <div>
+        <h2>Latest recipes</h2>
+        <p>Fresh ideas from our kitchen community.</p>
+    </div>
+    <span class="recipe-count">{{ recipes|length }} recipes</span>
+</section>
+
+{% if recipes %}
+    <div class="recipe-grid">
+        {% for recipe in recipes %}
+            <article class="recipe-card">
+                <div class="card-top">
+                    <span class="course-tag">{{ recipe.get_course_display }}</span>
+                    <span class="ingredient-count">{{ recipe.ingredients.count }} ingredients</span>
+                </div>
+                <h3>{{ recipe.name }}</h3>
+                <p class="description">{{ recipe.description|truncatewords:24 }}</p>
+                <div class="card-meta">
+                    <span>By {{ recipe.created_by.username }}</span>
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <h3>No recipes yet</h3>
+        <p>Once a member adds a recipe, it will appear here.</p>
+    </div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Sign up · Recipe Hub{% endblock %}
+
+{% block extra_css %}
+    <link rel="stylesheet" href="{% static 'css/accounts.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="auth-wrap">
+    <div class="auth-card">
+        <p class="eyebrow">Account</p>
+        <h1>Create an account</h1>
+        <p class="auth-lead">Choose User to browse recipes, or Administrator to manage them.</p>
+
+        <form
+            method="post"
+            id="signup-form"
+            data-check-username-url="{% url 'accounts:check_username' %}"
+            data-check-email-url="{% url 'accounts:check_email' %}"
+        >
+            {% csrf_token %}
+            {% if form.non_field_errors %}
+                <ul class="field-errors">
+                    {% for error in form.non_field_errors %}
+                        <li>{{ error }}</li>
+                    {% endfor %}
+                </ul>
+            {% endif %}
+
+            {% for field in form %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <p class="help">{{ field.help_text }}</p>
+                    {% endif %}
+                    {% if field.errors %}
+                        <ul class="field-errors">
+                            {% for error in field.errors %}
+                                <li>{{ error }}</li>
+                            {% endfor %}
+                        </ul>
+                    {% endif %}
+                </div>
+            {% endfor %}
+
+            <button type="submit" class="auth-submit">Sign up</button>
+        </form>
+
+        <p class="auth-switch">Already have an account? <a href="{% url 'accounts:login' %}">Log in</a></p>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+    <script src="{% static 'js/accounts/validation.js' %}"></script>
+    <script src="{% static 'js/accounts/signup.js' %}"></script>
+{% endblock %}
