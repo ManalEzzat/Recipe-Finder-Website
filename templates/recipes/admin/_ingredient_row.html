@@ -1,0 +1,20 @@
+<div class="ingredient-row">
+    {% for hidden in ing.hidden_fields %}{{ hidden }}{% endfor %}
+
+    <div class="ingredient-field">
+        {{ ing.name }}
+        {% for error in ing.name.errors %}
+            <p class="field-error">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <div class="ingredient-field">
+        {{ ing.quantity }}
+        {% for error in ing.quantity.errors %}
+            <p class="field-error">{{ error }}</p>
+        {% endfor %}
+    </div>
+
+    <span hidden>{{ ing.DELETE }}</span>
+    <button type="button" class="btn btn-ghost btn-sm btn-remove-ing">Remove</button>
+</div>

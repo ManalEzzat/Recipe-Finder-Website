@@ -1,0 +1,10 @@
+.venv/
+myenv/
+__pycache__/
+*.py[cod]
+db.sqlite3
+staticfiles/
+.env
+
+venv/
+db_backup.sqlite3

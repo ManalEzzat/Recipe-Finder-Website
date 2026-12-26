@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Browse Recipes | Recipe Hub{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/browse.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="section-heading browse-heading">
+    <div>
+        <h2>Browse &amp; search recipes</h2>
+        <p>Filter recipes by name, ingredient, or course.</p>
+    </div>
+    <span class="recipe-count">{{ result_count }} recipe{{ result_count|pluralize }} found</span>
+</section>
+
+<section class="search-panel">
+    <form class="search-form" method="get" action="{% url 'recipes:recipe_browse' %}">
+        <div class="search-grid">
+            <div class="search-field">
+                <label for="{{ form.name.id_for_label }}">{{ form.name.label }}</label>
+                {{ form.name }}
+                {% if form.name.errors %}
+                    <div class="field-error-box">{{ form.name.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="search-field">
+                <label for="{{ form.ingredient.id_for_label }}">{{ form.ingredient.label }}</label>
+                {{ form.ingredient }}
+                {% if form.ingredient.errors %}
+                    <div class="field-error-box">{{ form.ingredient.errors }}</div>
+                {% endif %}
+            </div>
+
+            <div class="search-field">
+                <label for="{{ form.course.id_for_label }}">{{ form.course.label }}</label>
+                {{ form.course }}
+                {% if form.course.errors %}
+                    <div class="field-error-box">{{ form.course.errors }}</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="search-actions">
+            <button type="submit" class="btn-primary">Search</button>
+            <a class="btn-secondary" href="{% url 'recipes:recipe_browse' %}">Clear filters</a>
+        </div>
+    </form>
+</section>
+
+{% if recipes %}
+    <div class="recipe-grid">
+        {% for recipe in recipes %}
+            <article class="recipe-card">
+                <div class="card-top">
+                    <span class="course-tag">{{ recipe.get_course_display }}</span>
+                    <span class="ingredient-count">{{ recipe.ingredients.all|length }} ingredient{{ recipe.ingredients.all|length|pluralize }}</span>
+                </div>
+                <h3>{{ recipe.name }}</h3>
+                <p class="description">{{ recipe.description|truncatewords:24 }}</p>
+                <div class="card-meta browse-card-meta">
+                    <span>By {{ recipe.created_by.username }}</span>
+                    {% url 'recipes:recipe_details' recipe.pk as details_url %}
+                    {% if details_url %}
+                        <a class="details-link" href="{{ details_url }}">
+                            <span>View details</span>
+                            <span class="details-icon" aria-hidden="true">&rarr;</span>
+                        </a>
+                    {% else %}
+                        <button type="button" class="details-link details-link-disabled" disabled title="Details page not linked yet">
+                            <span>View details</span>
+                            <span class="details-icon" aria-hidden="true">&rarr;</span>
+                        </button>
+                    {% endif %}
+                </div>
+            </article>
+        {% endfor %}
+    </div>
+ {% if page_obj.has_other_pages %}
+        <nav class="pagination" aria-label="Pages">
+            {% if page_obj.has_previous %}
+                <a class="btn-secondary" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.previous_page_number }}">Previous</a>
+            {% endif %}
+            <span>Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+            {% if page_obj.has_next %}
+                <a class="btn-secondary" href="?{% if filter_query %}{{ filter_query }}&amp;{% endif %}page={{ page_obj.next_page_number }}">Next</a>
+            {% endif %}
+        </nav>
+    {% endif %}
+{% else %}
+    <div class="empty-state">
+        {% if has_filters %}
+            <h3>No matching recipes found</h3>
+            <p>Try adjusting your search keywords or clearing the active filters.</p>
+            <a class="btn-secondary" href="{% url 'recipes:recipe_browse' %}">Clear filters</a>
+        {% else %}
+            <h3>No recipes available yet</h3>
+            <p>Once recipes are added to Recipe Hub, you will be able to browse them here.</p>
+        {% endif %}
+    </div>
+{% endif %}
+{% endblock %}
